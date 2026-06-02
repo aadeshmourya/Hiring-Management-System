@@ -1,26 +1,301 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* THEME VARIABLES*/
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+:root {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* GLOBAL */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  color: white;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(0, 255, 180, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(168, 85, 247, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #071122 0%,
+      #020617 50%,
+      #0a0615 100%
+    );
+
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* FUTURISTIC GRID BACKGROUND*/
+
+body::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    );
+
+  background-size: 60px 60px;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+/*SCROLLBAR*/
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071122;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4dff9d;
+
+  border-radius: 999px;
+
+  box-shadow:
+    0 0 10px #4dff9d,
+    0 0 20px #4dff9d,
+    0 0 30px #4dff9d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6dffb1;
+
+  box-shadow:
+    0 0 15px #6dffb1,
+    0 0 30px #6dffb1,
+    0 0 45px #6dffb1;
+}
+
+/*CARD STYLE*/
+
+.cardStyle {
+  background: rgba(11, 18, 32, 0.85);
+
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(168, 85, 247, 0.15);
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  transition: all 0.3s ease;
+}
+
+.cardStyle:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+
+  box-shadow:
+    0 0 25px rgba(168, 85, 247, 0.15);
+
+  transform: translateY(-2px);
+}
+
+/* SECTION TITLE*/
+
+.sectionTitle {
+  font-size: 30px;
+
+  font-weight: 700;
+
+  color: #c084fc;
+
+  margin-bottom: 24px;
+}
+
+/*INPUTS*/
+
+.inputStyle {
+  width: 100%;
+
+  padding: 14px 18px;
+
+  background: #1e293b;
+
+  border: 1px solid rgba(168, 85, 247, 0.2);
+
+  border-radius: 12px;
+
+  color: white;
+
+  outline: none;
+
+  transition: all 0.3s ease;
+}
+
+.inputStyle::placeholder {
+  color: #94a3b8;
+}
+
+.inputStyle:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+}
+
+.inputStyle:focus {
+  border-color: #a855f7;
+
+  box-shadow:
+    0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+/*BUTTONS*/
+
+.primaryButton {
+  background:
+    linear-gradient(
+      to right,
+      #9333ea,
+      #ec4899
+    );
+
+  color: white;
+
+  border-radius: 12px;
+
+  padding: 12px 28px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(168, 85, 247, 0.35);
+}
+
+.primaryButton:active {
+  transform: scale(0.98);
+}
+
+/* FILE UPLOAD BOX*/
+
+.uploadBox {
+  border: 2px dashed #a855f7;
+
+  border-radius: 14px;
+
+  background: rgba(147, 51, 234, 0.08);
+
+  padding: 24px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.uploadBox:hover {
+  background: rgba(147, 51, 234, 0.15);
+
+  border-color: #c084fc;
+
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+/* HERO TITLE*/
+
+.heroTitle {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+
+  font-weight: 800;
+
+  line-height: 1.1;
+
+  letter-spacing: -1px;
+}
+
+.heroGradient {
+  background:
+    linear-gradient(
+      to right,
+      #22d3ee,
+      #60a5fa,
+      #c084fc,
+      #ec4899
+    );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/*TAGS*/
+
+.tag {
+  padding: 10px 18px;
+
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.05);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  border-color: #a855f7;
+
+  color: #c084fc;
+}
+
+/* ACCORDION*/
+
+.accordionContent {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SELECTION */
+
+::selection {
+  background: #9333ea;
+  color: white;
 }
